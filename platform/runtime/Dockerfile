@@ -1,16 +1,16 @@
 # Build context is the repository root. No credentials or project files belong in this image.
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS boundary
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS boundary
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends gcc libc6-dev && rm -rf /var/lib/apt/lists/*
 COPY platform/runtime/restrict.c /tmp/restrict.c
 RUN gcc -O2 -Wall -Werror -o /wme-restrict /tmp/restrict.c
 
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS build
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS build
 WORKDIR /build
 COPY package.json package-lock.json ./
 COPY platform ./platform
 RUN npm install --global npm@12.2.1 && npm ci --no-audit --no-fund --ignore-scripts && npm run build:server
 
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS dependencies
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS dependencies
 WORKDIR /opt/runtime
 COPY package.json package-lock.json ./
 COPY platform/apps/web/package.json ./platform/apps/web/package.json
@@ -21,7 +21,7 @@ COPY platform/tools/prepare-pi-package.mjs /opt/prepare-pi-package.mjs
 RUN node /opt/prepare-pi-package.mjs /opt/runtime/node_modules \
  && node /opt/install-native.mjs /opt/runtime/node_modules
 
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e
 RUN test "$(dpkg --print-architecture)" = amd64 \
  && apt-get update \
  && apt-get upgrade -y \

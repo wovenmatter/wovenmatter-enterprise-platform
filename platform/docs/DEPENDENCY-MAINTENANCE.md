@@ -70,3 +70,10 @@ select patched dependencies. Regression coverage exercises Pi's resolved matcher
 Fastify's glob discovery and AbortSignal cancellation, alongside existing native
 CLI/RPC and application tests. These changes do not modify provider behavior,
 authorization policy or deployment state.
+
+## December 17, 2026 Node security update
+
+Node 26.15.1 fixes CVE-2026-143945. CI and all Node build and runtime stages
+use that release. The official bookworm-slim image index is pinned to
+`sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e`.
+Rebuild and replace any deployed images; npm and application dependencies are unchanged.

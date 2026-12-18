@@ -1,5 +1,5 @@
 # Build from repository root: docker build --target application -t wme-platform:COMMIT .
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS build
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY platform/apps/api/package.json platform/apps/api/package.json
@@ -9,7 +9,7 @@ RUN npm install --global npm@12.2.1 && npm ci --ignore-scripts
 COPY platform ./platform
 RUN npm run build && npm prune --omit=dev --ignore-scripts
 
-FROM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS application-base
+FROM node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e AS application-base
 ENV NODE_ENV=production WME_HOST=0.0.0.0 WME_PORT=4100
 WORKDIR /app
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends python3 && rm -rf /var/lib/apt/lists/*
